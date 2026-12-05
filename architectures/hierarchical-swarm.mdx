@@ -228,6 +228,10 @@ Example output:
   A comms channel the swarm posts to: the task, the director's plan and orders, each worker's report and the director's feedback. Each run's conversation is seeded with what the channel already holds. See [Comms Channels](/api/channels/overview).
 </ParamField>
 
+<ParamField path="worker_team_brief" type="bool" default="False">
+  Start each worker's task with every worker's name and description and the other orders in the same step, then the worker's own order. Off by default, and then a worker is not told who else is on the team or what they were asked to do.
+</ParamField>
+
 <Note>
   The swarm enforces `output_type="final"` on all configurable director and worker agents so only final responses pass between agents. The swarm-level `output_type` still determines the value returned from `run()`.
 </Note>
