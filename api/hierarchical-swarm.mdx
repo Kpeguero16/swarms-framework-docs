@@ -135,7 +135,7 @@ from swarms import HierarchicalSwarm
 </ParamField>
 
 <ParamField path="worker_team_brief" type="bool" default="False">
-  When `True`, each worker's task starts with a short team brief: every worker's name and description, and the other orders in the same step as `- <agent>: <task>` lines, followed by `Your order:` and the worker's own order. When `False`, a worker is not told who else is on the team or what they were asked to do: the roster is a `System` message, which workers are not sent, and the director's orders are left out of their history
+  When `True`, each worker's task starts with a short team brief: every worker's name and description, and the other orders in the same step as `- <agent>: <task>` lines, followed by `Your order:` and the worker's own order. When `False`, a worker gets its order with no brief. It is not sent the roster, which is a `System` message, or the director's orders, which are left out of worker history
 </ParamField>
 
 <Note>
