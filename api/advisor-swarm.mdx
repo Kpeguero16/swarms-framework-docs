@@ -109,6 +109,8 @@ pip install -U swarms
   Tools for the built-in executor agent only. The built-in advisor never gets tools
 </ParamField>
 
+The built-in agents send no `temperature`, so the provider's default applies. To set one, pass your own `executor_agent` or `advisor_agent`.
+
 **Raises:**
 
 | Exception | Condition |
