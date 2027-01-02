@@ -156,6 +156,8 @@ The autonomous loop exposes the 15 OpenCode tools plus Swarms' 4 sub-agent tools
 
 A sub-agent uses the parent's `model_name` and gets the parent's `tools`. With the default `tool_profile`, `"none"`, it runs with `max_loops=5` when it has tools and `max_loops=1` when it does not. With `"readonly"` or `"coder"` it runs its own `"auto"` loop, for up to 15 or 25 iterations. `verbose` follows the parent. A sub-agent prints nothing itself; the parent shows each tool it uses.
 
+A sub-agent works in the parent's `working_dir`, or in the parent's workspace folder when `working_dir` is `None`. `readonly` and `coder` sub-agents can read the parent's files there, and a `coder` one can overwrite them. When `working_dir` is `None`, a `coder` sub-agent's `bash` starts in the workspace folder, but the parent's own `bash` uses the process working directory. Set `working_dir` on the parent when sub-agents should run commands on your project.
+
 ### Tools added by other settings
 
 - `handoff_task`, when `handoffs` is set.

@@ -1518,7 +1518,7 @@ print(out)
 
 #### Sub-Agent Delegation
 
-The autonomous agent can create and manage sub-agents for parallel task execution. Each sub-agent gets the parent's model, `tools` and `working_dir`. The model picks a `tool_profile` for each one:
+The autonomous agent can create and manage sub-agents for parallel task execution. Each sub-agent gets the parent's model, `tools` and `working_dir`. When the parent has no `working_dir`, its sub-agents use the parent's workspace folder. `readonly` and `coder` sub-agents can read the parent's files there. A `coder` sub-agent can also overwrite them, and its `bash` starts there. Set `working_dir` on the parent when sub-agents should work on your project. The model picks a `tool_profile` for each one:
 
 | `tool_profile` | Built-in tools | Loops |
 |---|---|---|

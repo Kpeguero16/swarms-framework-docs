@@ -344,7 +344,7 @@ sub-agent-67d47ddd hydrogen_cars_expert gpt-5.4-mini 1
 
 How sub-agents are built:
 
-- They use the lead's `model_name` and `working_dir`, and get the lead's `tools`.
+- They use the lead's `model_name` and `working_dir`, or the lead's workspace folder when it has no `working_dir`. They also get the lead's `tools`.
 - With the default `tool_profile`, `none`, a sub-agent gets `max_loops=5` when the lead has `tools` and `max_loops=1` when it does not, as here.
 - With `readonly` or `coder`, it runs its own autonomous loop with built-in file tools, for up to 15 or 25 model calls. `coder` includes `bash`, even when the lead does not have it.
 - No profile includes the sub-agent tools, so sub-agents cannot start their own.
